@@ -3,7 +3,8 @@ providers:
   - name: lab14
     folder: lab14
     type: file
-    updateIntervalSeconds: 10
+    # Poll the folder because Docker Desktop bind mounts can miss filesystem events.
+    updateIntervalSeconds: 12
     allowUiUpdates: false
     options:
       path: /var/lib/grafana/dashboards
